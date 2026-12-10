@@ -1,24 +1,76 @@
-# Frações em Ação — guia rápido do projeto
+# Frações em Ação — guia de abertura e atualização
 
-## Para abrir o site
-Abra `index.html` em um navegador moderno. O protótipo não precisa de cadastro, servidor, instalação nem internet; os recursos usados estão dentro desta pasta.
+## Primeiro: abra a pasta certa
 
-## Mapa da pasta
-- `index.html` — página completa e ponto de entrada do site.
-- `assets/app.css` — identidade visual, layout responsivo e estados de foco.
-- `assets/app.js` — controles da página, explorador, comparador e prática.
-- `assets/fraction-engine.js` — simplificação e comparação exata de frações.
-- `fonts/` — fontes locais usadas no site.
+Depois de extrair o ZIP, entre na pasta **`fracoes-em-acao`**. A pasta correta é a que contém diretamente:
 
-## O que funciona nesta primeira versão
-- Explorador de barras para frações próprias, inteiras e impróprias.
-- Atualização sincronizada entre numerador, denominador, barras e descrição textual.
-- Simplificação e comparação usando aritmética racional exata.
-- Uma sequência curta de prática com pistas e explicações.
-- Navegação por teclado e adaptação para tela pequena.
+- `index.html` — ponto de entrada do site;
+- `LEIA-ME.md` — este guia;
+- `assets/` — estilos, interações e motor matemático;
+- `fonts/` — fontes locais.
+
+Não abra a pasta `assets` para iniciar o site. Não envie a pasta inteira como uma subpasta dentro do repositório do GitHub Pages: o `index.html` precisa continuar na raiz do repositório, como já está no site atual.
+
+## Abrir no computador para testar
+
+O site não precisa de instalação de dependências nem de backend. Como usa módulos JavaScript locais, alguns navegadores bloqueiam o funcionamento se você abrir o `index.html` com duplo clique (`file://`). Use uma destas opções:
+
+### Opção simples: VS Code com Live Server
+
+1. Extraia o ZIP.
+2. No VS Code, escolha **Arquivo → Abrir Pasta…** e selecione `fracoes-em-acao`.
+3. Instale a extensão **Live Server** se ainda não tiver.
+4. Clique com o botão direito em `index.html` e escolha **Open with Live Server**.
+
+### Opção sem extensão: servidor local do Python
+
+1. Abra um terminal dentro da pasta `fracoes-em-acao`.
+2. No Windows, execute `py -m http.server 8000`. No macOS/Linux, execute `python3 -m http.server 8000`.
+3. Abra `http://localhost:8000` no navegador.
+4. Para encerrar, volte ao terminal e pressione `Ctrl+C`.
+
+## Instalar as mudanças no GitHub Pages
+
+Estas instruções atualizam os arquivos do repositório; elas **não alteram o site público automaticamente**.
+
+### Pelo site do GitHub
+
+1. Abra o repositório que publica o site atual e, se possível, baixe uma cópia de segurança dos arquivos antes de substituir qualquer coisa.
+2. Extraia o ZIP no computador e abra a pasta `fracoes-em-acao`.
+3. No repositório, entre na raiz — a mesma pasta onde já existe `index.html` — e use **Add file → Upload files**.
+4. Envie os itens de dentro de `fracoes-em-acao`: `index.html`, `LEIA-ME.md`, a pasta `assets` e a pasta `fonts`. Não envie apenas o ZIP e não crie uma pasta aninhada `fracoes-em-acao/` no repositório.
+5. Confirme que os arquivos com os mesmos nomes foram substituídos. Mantenha os caminhos `assets/` e `fonts/`.
+6. Escreva uma mensagem de commit, confirme as alterações e aguarde a atualização do GitHub Pages. As configurações de Pages do repositório devem permanecer como estão.
+7. Recarregue o site. Se ainda aparecer a versão antiga, faça uma atualização forçada do navegador ou aguarde a publicação terminar.
+
+### Pelo GitHub Desktop ou por uma cópia local do repositório
+
+Copie o conteúdo da pasta `fracoes-em-acao` para a raiz da cópia local do repositório, substituindo os arquivos correspondentes. Depois, revise as mudanças, faça commit e push. Não apague a configuração do GitHub Pages.
+
+## O que esta versão implementa
+
+- Construtor de frações com numerador de **0 a 100** e denominador de **1 a 100**.
+- Um retângulo delimitado para cada unidade, subdividido em partes iguais conforme o denominador; frações impróprias usam a quantidade necessária de retângulos. Por exemplo, `7/4` aparece como um inteiro completo e três quartos do segundo.
+- Botão **Ampliar desenho**, com janela de diálogo que pode ser fechada por teclado, pelo botão ou pela tecla Esc. Em denominadores altos, a janela oferece mais espaço e rolagem quando necessária.
+- Comparador com denominadores de 1 a 100 e cálculos exatos.
+- Reta numérica: o ponto pode ser movido com teclado, mouse ou toque; cada passo corresponde a uma unidade fracionária.
+- Prática curta com pistas, explicações e nova tentativa após uma resposta incorreta.
+- Ajuste da validação: ao digitar um valor inválido no construtor, os campos voltam imediatamente à última fração válida e o desenho permanece sincronizado.
+- Layout adaptável a computador e celular, navegação por teclado e respeito à preferência de movimento reduzido.
 
 ## O que ainda não está incluído
-Não há conta, salvamento de progresso, backend, tutor com IA, diagnóstico adaptativo, área de professor, círculo manipulável ou módulos avançados. A lista de percurso indica conteúdos planejados, não funcionalidades já disponíveis.
 
-## Decisões de tecnologia
-HTML, CSS e JavaScript nativos foram escolhidos para manter o protótipo leve, sem dependências externas e fácil de entender. O motor matemático usa `BigInt` para comparações e simplificações exatas dentro dos limites da interface.
+Não há cadastro, backend, salvamento de progresso, tutor com IA, diagnóstico adaptativo, área do professor, atividades imprimíveis ou módulos avançados de operações. O pop-up amplia a visualização retangular; ele não adiciona modelos de círculo ou conjunto de objetos. O mapa de aprendizagem marca como planejado o que ainda não está funcional.
+
+## Estrutura do projeto
+
+- `index.html` — conteúdo e estrutura da página.
+- `assets/app.css` — aparência, adaptação para telas e estados de acessibilidade.
+- `assets/app.js` — interações do construtor, retângulos, janela ampliada, reta numérica, comparador e prática.
+- `assets/fraction-engine.js` — simplificação e comparação racional exata com `BigInt`.
+- `assets/mark.svg` — ícone do site.
+- `fonts/` — fontes locais; não é necessário baixar fontes pela internet.
+
+## Privacidade e tecnologia
+
+Esta versão é estática, sem conta e sem backend. Não envia respostas nem progresso para um servidor e não salva dados pessoais. HTML, CSS e JavaScript são mantidos em arquivos separados para facilitar a navegação e futuras mudanças.
