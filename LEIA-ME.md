@@ -1,4 +1,4 @@
-# Frações em Ação — guia de abertura e atualização
+# Frações em Ação — Fase 1 revisada + início da Fase 2
 
 ## Primeiro: abra a pasta certa
 
@@ -50,27 +50,29 @@ Copie o conteúdo da pasta `fracoes-em-acao` para a raiz da cópia local do repo
 ## O que esta versão implementa
 
 - Construtor de frações com numerador de **0 a 100** e denominador de **1 a 100**.
-- Um retângulo delimitado para cada unidade, subdividido em partes iguais conforme o denominador; frações impróprias usam a quantidade necessária de retângulos. Por exemplo, `7/4` aparece como um inteiro completo e três quartos do segundo.
+- Retângulos com contorno reforçado, sem rótulos de “inteiro 1/2”; frações próprias usam um retângulo e impróprias usam vários. Por exemplo, `7/4` aparece em dois retângulos iguais: o primeiro completo e três quartos do segundo.
+- Nas frações impróprias, a notação mista aparece primeiro — `7/4 = 1 3/4` — e a explicação em palavras vem logo depois.
 - Botão **Ampliar desenho**, com janela de diálogo que pode ser fechada por teclado, pelo botão ou pela tecla Esc. Em denominadores altos, a janela oferece mais espaço e rolagem quando necessária.
-- Comparador com denominadores de 1 a 100 e cálculos exatos.
-- Reta numérica: o ponto pode ser movido com teclado, mouse ou toque; cada passo corresponde a uma unidade fracionária.
+- Comparador com denominadores de 1 a 100, cálculos exatos e desenhos atualizados conforme as frações são digitadas. Os retângulos comparados têm o mesmo tamanho, inclusive quando há mais de um inteiro.
+- Reta numérica com marcas de subdivisão, inteiros mais evidentes e orientação sobre o tamanho de cada passo; o ponto pode ser movido com teclado, mouse ou toque.
 - Prática curta com pistas, explicações e nova tentativa após uma resposta incorreta.
-- Ajuste da validação: ao digitar um valor inválido no construtor, os campos voltam imediatamente à última fração válida e o desenho permanece sincronizado.
+- Numerador e denominador são editáveis diretamente. Valores temporariamente vazios ou inválidos permanecem no campo durante a edição; o desenho conserva a última fração válida até ambos os campos estarem corretos.
+- Primeira versão do tutor pedagógico, sem IA/API: seis modos de ajuda, cálculo determinístico para uma ou duas frações escritas como `3/4` ou `3 sobre 4`, e uma sequência progressiva de até cinco pistas.
 - Layout adaptável a computador e celular, navegação por teclado e respeito à preferência de movimento reduzido.
 
 ## O que ainda não está incluído
 
-Não há cadastro, backend, salvamento de progresso, tutor com IA, diagnóstico adaptativo, área do professor, atividades imprimíveis ou módulos avançados de operações. O pop-up amplia a visualização retangular; ele não adiciona modelos de círculo ou conjunto de objetos. O mapa de aprendizagem marca como planejado o que ainda não está funcional.
+Não há cadastro, backend, salvamento de progresso, interpretação de problemas em imagem, diagnóstico adaptativo, área do professor, modelos circulares/conjuntos de objetos, seleção direta de partes no desenho ou módulos avançados de operações. O tutor da Fase 2 é uma primeira versão guiada e determinística: compreende frações em texto no formato indicado, não interpreta qualquer enunciado livre nem substitui revisão pedagógica com estudantes e professores.
 
 ## Estrutura do projeto
 
 - `index.html` — conteúdo e estrutura da página.
 - `assets/app.css` — aparência, adaptação para telas e estados de acessibilidade.
-- `assets/app.js` — interações do construtor, retângulos, janela ampliada, reta numérica, comparador e prática.
+- `assets/app.js` — interações do construtor, retângulos, janela ampliada, reta numérica, comparação visual, prática e tutor guiado.
 - `assets/fraction-engine.js` — simplificação e comparação racional exata com `BigInt`.
 - `assets/mark.svg` — ícone do site.
 - `fonts/` — fontes locais; não é necessário baixar fontes pela internet.
 
 ## Privacidade e tecnologia
 
-Esta versão é estática, sem conta e sem backend. Não envia respostas nem progresso para um servidor e não salva dados pessoais. HTML, CSS e JavaScript são mantidos em arquivos separados para facilitar a navegação e futuras mudanças.
+Esta versão é estática, sem conta e sem backend. O tutor funciona no próprio navegador; não envia perguntas, raciocínios ou progresso para um servidor e não salva dados pessoais. HTML, CSS e JavaScript permanecem em arquivos separados para facilitar a navegação e futuras mudanças.
