@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore frações visualmente, compare quantidades e pratique com explicações acolhedoras no Frações em Ação.">
+  <meta name="theme-color" content="#f7f5ef">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <title>Frações em Ação — explore, visualize, entenda</title>
+  <link rel="preload" href="fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/app.css">
+  <script type="module" src="assets/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="Frações em Ação — início">
+      <svg class="brand-mark" viewBox="0 0 40 40" role="img" aria-label="Marca com barra fracionária">
+        <rect x="4" y="5" width="32" height="12" rx="3" fill="currentColor" opacity=".16"></rect>
+        <rect x="4" y="23" width="32" height="12" rx="3" fill="currentColor" opacity=".16"></rect>
+        <path d="M8 11h24M8 29h24" stroke="currentColor" stroke-width="2"></path>
+        <circle cx="12" cy="11" r="3" fill="#d6533c"></circle>
+        <circle cx="20" cy="29" r="3" fill="#176b5b"></circle>
+        <circle cx="28" cy="29" r="3" fill="#176b5b"></circle>
+      </svg>
+      <span>frações <b>em ação</b></span>
+    </a>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a href="#laboratorio">Explorar</a>
+      <a href="#pratica">Praticar</a>
+      <a href="#roteiro">Percurso</a>
+    </nav>
+    <a class="header-cta" href="#laboratorio">Abrir laboratório <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero section-shell" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> MATEMÁTICA PARA EXPLORAR</p>
+        <h1 id="hero-title">Frações não são<br><em>um pedaço</em> do mistério.</h1>
+        <p class="hero-lede">São números que você pode ver, mover, comparar e entender. Comece pelo todo — e descubra o que cada parte quer dizer.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#laboratorio">Explorar uma fração <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#pratica">Ir direto para a prática <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero-note"><span class="note-check" aria-hidden="true">✓</span><span>Sem cadastro. No seu ritmo. Com espaço para errar e tentar de novo.</span></div>
+      </div>
+      <div class="hero-art" aria-label="Exemplo visual de três quartos">
+        <div class="art-meta"><span>01 / UMA FRAÇÃO</span><span>MODELO EM BARRA</span></div>
+        <div class="fraction-display" aria-hidden="true"><span>3</span><i></i><span>4</span></div>
+        <div class="hero-bar" aria-hidden="true"><span class="filled"></span><span class="filled"></span><span class="filled"></span><span></span></div>
+        <div class="art-caption"><span>3 partes escolhidas</span><span>4 partes iguais no todo</span></div>
+        <div class="art-index" aria-hidden="true">A</div>
+        <p class="art-footnote">A unidade de referência importa: <strong>3/4 de quê?</strong></p>
+      </div>
+      <div class="hero-bottomline"><span>UM LABORATÓRIO DIGITAL DE FRAÇÕES</span><span>VISUALIZE&nbsp; · &nbsp;INVESTIGUE&nbsp; · &nbsp;APRENDA</span></div>
+    </section>
+
+    <section class="intro-strip" aria-label="Princípios do laboratório">
+      <p><span>01</span> Compreender antes de decorar</p>
+      <p><span>02</span> Ver a matemática de mais de um jeito</p>
+      <p><span>03</span> Usar o erro como pista</p>
+    </section>
+
+    <section class="lab-section section-shell" id="laboratorio" aria-labelledby="lab-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">ESTAÇÃO 01 <span class="eyebrow-line"></span> EXPLORE</p><h2 id="lab-title">Monte uma fração.<br><em>Observe o que muda.</em></h2></div>
+        <p class="section-aside">Altere as partes ou o tamanho de cada divisão. O desenho e a escrita acompanham sua exploração.</p>
+      </div>
+      <div class="lab-grid">
+        <div class="lab-controls panel">
+          <div class="panel-topline"><span>CONSTRUTOR</span><span class="live-pill"><i></i> AO VIVO</span></div>
+          <div class="number-fields">
+            <label class="number-field" for="numerator"><span>Numerador</span><small>quantas partes escolhemos</small><input id="numerator" type="number" inputmode="numeric" min="0" max="24" value="3" aria-describedby="fraction-help"></label>
+            <span class="field-divider" aria-hidden="true">÷</span>
+            <label class="number-field" for="denominator"><span>Denominador</span><small>em quantas partes iguais</small><input id="denominator" type="number" inputmode="numeric" min="1" max="12" value="4" aria-describedby="fraction-help"></label>
+          </div>
+          <p class="field-help" id="fraction-help">Use numerador de 0 a 24 e denominador de 1 a 12.</p>
+          <div class="preset-row" aria-label="Exemplos rápidos">
+            <span>EXPERIMENTE</span>
+            <button class="preset" type="button" data-n="1" data-d="2" aria-label="Mostrar um meio">½</button>
+            <button class="preset" type="button" data-n="2" data-d="3" aria-label="Mostrar dois terços">⅔</button>
+            <button class="preset" type="button" data-n="3" data-d="4" aria-label="Mostrar três quartos">¾</button>
+            <button class="preset" type="button" data-n="7" data-d="4" aria-label="Mostrar sete quartos">7/4</button>
+          </div>
+          <p class="input-error" id="input-error" role="alert" hidden></p>
+        </div>
+
+        <div class="model-panel panel" aria-labelledby="model-title">
+          <div class="panel-topline"><span id="model-title">MODELO VISUAL</span><span class="unit-tag">1 BARRA = 1 TODO</span></div>
+          <div class="model-equation"><span class="model-fraction"><b id="shown-n">3</b><i></i><b id="shown-d">4</b></span><span class="equals" aria-hidden="true">=</span><span class="model-label" id="mixed-number">três quartos</span></div>
+          <div class="bar-stack" id="bar-stack" aria-hidden="true"></div>
+          <p class="visual-description" id="visual-description" aria-live="polite">3 de 4 partes iguais de uma unidade.</p>
+          <div class="model-insight"><span class="insight-mark" aria-hidden="true">↳</span><p id="simplified-note">A forma simplificada é <strong>3/4</strong>.</p></div>
+        </div>
+        <aside class="lab-side-note">
+          <span class="side-number">A / 01</span>
+          <h3>O todo não é invisível.</h3>
+          <p>Uma fração descreve uma relação com uma unidade. Metade de uma maçã e metade de uma pizza são ambas <strong>1/2</strong>, mas não têm necessariamente o mesmo tamanho.</p>
+          <div class="mini-rule"></div>
+          <p class="side-prompt">Pergunta para investigar</p>
+          <p class="side-question">O que acontece com cada pedaço quando o denominador aumenta?</p>
+        </aside>
+      </div>
+
+      <div class="compare-block">
+        <div class="compare-copy"><p class="eyebrow">OUTRA MANEIRA DE INVESTIGAR</p><h3>Qual representa<br><em>a maior quantidade?</em></h3><p>Compare pelo valor — não apenas pelo número de cima ou de baixo.</p></div>
+        <div class="compare-tool panel">
+          <div class="compare-pair">
+            <label class="compact-fraction" aria-label="Primeira fração"><input id="left-n" type="number" min="0" max="24" value="2" aria-label="Numerador da primeira fração"><span aria-hidden="true">/</span><input id="left-d" type="number" min="1" max="12" value="3" aria-label="Denominador da primeira fração"></label>
+            <span class="compare-mark" aria-hidden="true">?</span>
+            <label class="compact-fraction" aria-label="Segunda fração"><input id="right-n" type="number" min="0" max="24" value="3" aria-label="Numerador da segunda fração"><span aria-hidden="true">/</span><input id="right-d" type="number" min="1" max="12" value="4" aria-label="Denominador da segunda fração"></label>
+          </div>
+          <div class="compare-answer" aria-live="polite"><strong id="compare-result">2/3 é menor que 3/4</strong><span id="compare-explanation">Com doze partes iguais: 2/3 = 8/12 e 3/4 = 9/12.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="practice-section" id="pratica" aria-labelledby="practice-title">
+      <div class="practice-inner section-shell">
+        <div class="practice-intro"><p class="eyebrow">ESTAÇÃO 02 <span class="eyebrow-line"></span> PRATIQUE</p><h2 id="practice-title">Uma pergunta.<br><em>Um jeito de pensar.</em></h2><p>Não precisa correr. Faça uma estimativa, escolha uma resposta e veja o raciocínio por trás dela.</p><div class="practice-progress"><span class="progress-dot active"></span><span class="progress-dot"></span><span class="progress-dot"></span><span class="progress-label" id="exercise-count">ATIVIDADE 1 DE 3</span></div></div>
+        <div class="exercise panel">
+          <div class="exercise-top"><span class="exercise-tag">COMPARAR</span><span class="exercise-estimate">ESTIME ANTES DE ESCOLHER</span></div>
+          <h3 id="exercise-question" tabindex="-1">Qual fração é maior?</h3>
+          <div class="answer-options" id="answer-options" role="group" aria-label="Escolha uma resposta"></div>
+          <div class="feedback" id="feedback" role="status" aria-live="polite" hidden></div>
+          <div class="exercise-actions"><button class="hint-button" id="hint-button" type="button">Quero uma pista <span aria-hidden="true">↗</span></button><button class="next-button" id="next-button" type="button" hidden>Próxima pergunta <span aria-hidden="true">→</span></button></div>
+          <p class="hint-text" id="hint-text" role="status" hidden></p>
+        </div>
+      </div>
+      <div class="practice-footnote"><span>✳</span> Errar uma previsão é parte de investigar. Você pode tentar outra vez.</div>
+    </section>
+
+    <section class="path-section section-shell" id="roteiro" aria-labelledby="path-title">
+      <div class="path-title"><p class="eyebrow">MAPA DE APRENDIZAGEM</p><h2 id="path-title">Um percurso com<br><em>vários caminhos.</em></h2><p>Este protótipo começa pelos fundamentos. As próximas estações estão planejadas — não são recursos ativos ainda.</p></div>
+      <div class="path-list">
+        <div class="path-item current"><span class="path-index">01</span><div><h3>Entender o todo e as partes</h3><p>Unidade, partilha, numerador e denominador</p></div><span class="path-status">COMECE AQUI</span></div>
+        <div class="path-item"><span class="path-index">02</span><div><h3>Equivalência e simplificação</h3><p>O mesmo valor, representado de outras formas</p></div><span class="path-status planned">PLANEJADO</span></div>
+        <div class="path-item"><span class="path-index">03</span><div><h3>Comparar e ordenar</h3><p>Benchmarks, denominadores comuns e reta numérica</p></div><span class="path-status planned">PLANEJADO</span></div>
+        <div class="path-item"><span class="path-index">04</span><div><h3>Operar com significado</h3><p>Somar, subtrair, multiplicar e dividir frações</p></div><span class="path-status planned">PLANEJADO</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand footer-brand" href="#inicio"><span class="footer-symbol" aria-hidden="true">⅟</span><span>frações <b>em ação</b></span></a><p>Um laboratório para pensar com as mãos e entender com a cabeça.</p><a href="#inicio" class="back-top">Voltar ao início ↑</a><div class="footer-bottom"><span>PROTÓTIPO EDUCACIONAL · PORTUGUÊS DO BRASIL</span><span>SEM CADASTRO · SEM DADOS PESSOAIS</span></div></footer>
+</body>
+</html>
