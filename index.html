@@ -29,6 +29,7 @@
     <nav class="main-nav" aria-label="Navegação principal">
       <a href="#laboratorio">Explorar</a>
       <a href="#pratica">Praticar</a>
+      <a href="#reta">Reta numérica</a>
       <a href="#roteiro">Percurso</a>
     </nav>
     <a class="header-cta" href="#laboratorio">Abrir laboratório <span aria-hidden="true">↗</span></a>
@@ -72,26 +73,29 @@
         <div class="lab-controls panel">
           <div class="panel-topline"><span>CONSTRUTOR</span><span class="live-pill"><i></i> AO VIVO</span></div>
           <div class="number-fields">
-            <label class="number-field" for="numerator"><span>Numerador</span><small>quantas partes escolhemos</small><input id="numerator" type="number" inputmode="numeric" min="0" max="24" value="3" aria-describedby="fraction-help"></label>
+            <label class="number-field" for="numerator"><span>Numerador</span><small>quantas partes escolhemos</small><input id="numerator" type="number" inputmode="numeric" min="0" max="100" step="1" value="3" aria-describedby="fraction-help"></label>
             <span class="field-divider" aria-hidden="true">÷</span>
-            <label class="number-field" for="denominator"><span>Denominador</span><small>em quantas partes iguais</small><input id="denominator" type="number" inputmode="numeric" min="1" max="12" value="4" aria-describedby="fraction-help"></label>
+            <label class="number-field" for="denominator"><span>Denominador</span><small>em quantas partes iguais</small><input id="denominator" type="number" inputmode="numeric" min="1" max="100" step="1" value="4" aria-describedby="fraction-help"></label>
           </div>
-          <p class="field-help" id="fraction-help">Use numerador de 0 a 24 e denominador de 1 a 12.</p>
+          <p class="field-help" id="fraction-help">Numerador: 0 a 100. Denominador: 1 a 100.</p>
           <div class="preset-row" aria-label="Exemplos rápidos">
             <span>EXPERIMENTE</span>
             <button class="preset" type="button" data-n="1" data-d="2" aria-label="Mostrar um meio">½</button>
             <button class="preset" type="button" data-n="2" data-d="3" aria-label="Mostrar dois terços">⅔</button>
             <button class="preset" type="button" data-n="3" data-d="4" aria-label="Mostrar três quartos">¾</button>
             <button class="preset" type="button" data-n="7" data-d="4" aria-label="Mostrar sete quartos">7/4</button>
+            <button class="preset" type="button" data-n="17" data-d="25" aria-label="Mostrar dezessete vinte e cinco avos">17/25</button>
+            <button class="preset" type="button" data-n="63" data-d="100" aria-label="Mostrar sessenta e três centésimos">63/100</button>
           </div>
           <p class="input-error" id="input-error" role="alert" hidden></p>
         </div>
 
         <div class="model-panel panel" aria-labelledby="model-title">
-          <div class="panel-topline"><span id="model-title">MODELO VISUAL</span><span class="unit-tag">1 BARRA = 1 TODO</span></div>
+          <div class="panel-topline"><span id="model-title">MODELO VISUAL</span><span class="unit-tag">CADA RETÂNGULO = 1 TODO</span></div>
           <div class="model-equation"><span class="model-fraction"><b id="shown-n">3</b><i></i><b id="shown-d">4</b></span><span class="equals" aria-hidden="true">=</span><span class="model-label" id="mixed-number">três quartos</span></div>
-          <div class="bar-stack" id="bar-stack" aria-hidden="true"></div>
+          <div class="bar-stack" id="bar-stack" role="img" aria-labelledby="visual-description"></div>
           <p class="visual-description" id="visual-description" aria-live="polite">3 de 4 partes iguais de uma unidade.</p>
+          <button class="enlarge-button" id="enlarge-button" type="button" aria-haspopup="dialog">Ampliar desenho <span aria-hidden="true">↗</span></button>
           <div class="model-insight"><span class="insight-mark" aria-hidden="true">↳</span><p id="simplified-note">A forma simplificada é <strong>3/4</strong>.</p></div>
         </div>
         <aside class="lab-side-note">
@@ -108,12 +112,29 @@
         <div class="compare-copy"><p class="eyebrow">OUTRA MANEIRA DE INVESTIGAR</p><h3>Qual representa<br><em>a maior quantidade?</em></h3><p>Compare pelo valor — não apenas pelo número de cima ou de baixo.</p></div>
         <div class="compare-tool panel">
           <div class="compare-pair">
-            <label class="compact-fraction" aria-label="Primeira fração"><input id="left-n" type="number" min="0" max="24" value="2" aria-label="Numerador da primeira fração"><span aria-hidden="true">/</span><input id="left-d" type="number" min="1" max="12" value="3" aria-label="Denominador da primeira fração"></label>
+            <label class="compact-fraction" aria-label="Primeira fração"><input id="left-n" type="number" min="0" max="100" value="2" aria-label="Numerador da primeira fração"><span aria-hidden="true">/</span><input id="left-d" type="number" min="1" max="100" value="3" aria-label="Denominador da primeira fração"></label>
             <span class="compare-mark" aria-hidden="true">?</span>
-            <label class="compact-fraction" aria-label="Segunda fração"><input id="right-n" type="number" min="0" max="24" value="3" aria-label="Numerador da segunda fração"><span aria-hidden="true">/</span><input id="right-d" type="number" min="1" max="12" value="4" aria-label="Denominador da segunda fração"></label>
+            <label class="compact-fraction" aria-label="Segunda fração"><input id="right-n" type="number" min="0" max="100" value="3" aria-label="Numerador da segunda fração"><span aria-hidden="true">/</span><input id="right-d" type="number" min="1" max="100" value="4" aria-label="Denominador da segunda fração"></label>
           </div>
           <div class="compare-answer" aria-live="polite"><strong id="compare-result">2/3 é menor que 3/4</strong><span id="compare-explanation">Com doze partes iguais: 2/3 = 8/12 e 3/4 = 9/12.</span></div>
         </div>
+      </div>
+    </section>
+
+    <section class="number-line-section section-shell" id="reta" aria-labelledby="number-line-title">
+      <div class="number-line-heading">
+        <div><p class="eyebrow">REPRESENTAÇÃO 03 <span class="eyebrow-line"></span> LOCALIZE</p><h2 id="number-line-title">Onde a fração<br><em>fica na reta?</em></h2></div>
+        <p>Use as setas ou o controle deslizante para mover o ponto. Cada passo corresponde a uma unidade fracionária.</p>
+      </div>
+      <div class="number-line-card panel">
+        <div class="number-line-readout"><span class="line-fraction" id="line-fraction">3/4</span><span id="line-value-description" aria-live="polite">3 de 4 passos a partir do zero.</span></div>
+        <div class="number-line-visual" id="number-line-visual" role="img" aria-label="Reta numérica de zero a dois; ponto em três quartos.">
+          <div class="line-track" aria-hidden="true"><span class="line-fill" id="line-fill"></span><span class="line-marker" id="line-marker"></span></div>
+          <div class="line-ticks" id="line-ticks" aria-hidden="true"></div>
+        </div>
+        <label class="range-label" for="line-position">Mova o ponto na reta <span id="line-scale-label">(escala de 0 a 2)</span></label>
+        <input class="line-range" id="line-position" type="range" min="0" max="8" step="1" value="3" aria-describedby="line-value-description">
+        <p class="line-keyboard-help">Dica: use as setas do teclado para mover o ponto uma parte por vez.</p>
       </div>
     </section>
 
@@ -133,15 +154,26 @@
     </section>
 
     <section class="path-section section-shell" id="roteiro" aria-labelledby="path-title">
-      <div class="path-title"><p class="eyebrow">MAPA DE APRENDIZAGEM</p><h2 id="path-title">Um percurso com<br><em>vários caminhos.</em></h2><p>Este protótipo começa pelos fundamentos. As próximas estações estão planejadas — não são recursos ativos ainda.</p></div>
+      <div class="path-title"><p class="eyebrow">MAPA DE APRENDIZAGEM</p><h2 id="path-title">Um percurso com<br><em>vários caminhos.</em></h2><p>Este protótipo cobre os fundamentos, a comparação inicial e uma reta numérica interativa. As demais estações estão planejadas — não são recursos ativos ainda.</p></div>
       <div class="path-list">
         <div class="path-item current"><span class="path-index">01</span><div><h3>Entender o todo e as partes</h3><p>Unidade, partilha, numerador e denominador</p></div><span class="path-status">COMECE AQUI</span></div>
         <div class="path-item"><span class="path-index">02</span><div><h3>Equivalência e simplificação</h3><p>O mesmo valor, representado de outras formas</p></div><span class="path-status planned">PLANEJADO</span></div>
-        <div class="path-item"><span class="path-index">03</span><div><h3>Comparar e ordenar</h3><p>Benchmarks, denominadores comuns e reta numérica</p></div><span class="path-status planned">PLANEJADO</span></div>
+        <div class="path-item"><span class="path-index">03</span><div><h3>Comparar e ordenar</h3><p>Comparação inicial e localização na reta numérica</p></div><span class="path-status">INÍCIO ATIVO</span></div>
         <div class="path-item"><span class="path-index">04</span><div><h3>Operar com significado</h3><p>Somar, subtrair, multiplicar e dividir frações</p></div><span class="path-status planned">PLANEJADO</span></div>
       </div>
     </section>
   </main>
+
+  <dialog class="fraction-dialog" id="fraction-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
+    <div class="dialog-header">
+      <div><p class="eyebrow">MODELO EM DETALHE</p><h2 id="dialog-title">Desenho ampliado</h2></div>
+      <button class="dialog-close" id="close-dialog" type="button" aria-label="Fechar desenho ampliado">Fechar <span aria-hidden="true">×</span></button>
+    </div>
+    <div class="dialog-fraction"><span id="dialog-n">3</span><i aria-hidden="true"></i><span id="dialog-d">4</span><strong id="dialog-mixed">três quartos</strong></div>
+    <div class="bar-stack dialog-bar-stack" id="dialog-bar-stack" role="img" aria-labelledby="dialog-description"></div>
+    <p class="dialog-description" id="dialog-description">Cada retângulo inteiro está dividido em partes iguais.</p>
+    <p class="dialog-note">Cada retângulo representa uma unidade. As divisões mantêm o mesmo tamanho, inclusive quando há mais de um inteiro.</p>
+  </dialog>
 
   <footer class="site-footer"><a class="brand footer-brand" href="#inicio"><span class="footer-symbol" aria-hidden="true">⅟</span><span>frações <b>em ação</b></span></a><p>Um laboratório para pensar com as mãos e entender com a cabeça.</p><a href="#inicio" class="back-top">Voltar ao início ↑</a><div class="footer-bottom"><span>PROTÓTIPO EDUCACIONAL · PORTUGUÊS DO BRASIL</span><span>SEM CADASTRO · SEM DADOS PESSOAIS</span></div></footer>
 </body>
